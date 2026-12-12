@@ -1,0 +1,1210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Toolvaxa offers 12 free online tools: image compressor, QR code generator, password generator, word counter, age calculator, BMI calculator, unit converter and more. No sign-up, works worldwide on any phone or computer.">
+<meta name="keywords" content="toolvaxa, free online tools, image compressor, qr code generator, password generator, word counter, age calculator, bmi calculator, unit converter, color picker, json formatter">
+<meta property="og:title" content="Toolvaxa — Free Online Tools">
+<meta property="og:description" content="12 fast, free tools that run right in your browser. No sign-up, no downloads, no uploads.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235ac8fa'/%3E%3Cstop offset='.5' stop-color='%23007aff'/%3E%3Cstop offset='1' stop-color='%237d3cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='26' fill='url(%23g)'/%3E%3Crect width='100' height='52' rx='26' fill='white' opacity='.28'/%3E%3Cpath d='M28 72V40l22-13 22 13v32' fill='none' stroke='white' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='60' r='8' fill='%2330d158'/%3E%3C/svg%3E">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#cdd9ff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#070a24">
+<title>Toolvaxa — Free Online Tools | Image Compressor, QR Generator, Calculators &amp; More</title>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Toolvaxa","description":"Free online tools that run in your browser: image compressor, QR code generator, password generator, word counter and calculators."}
+</script>
+<style>
+:root{
+  color-scheme:light dark;
+  --ink:#17172b; --muted:#4c4c66;
+  --blue:#007aff; --blue-dark:#0062cc; --teal:#00a699; --green:#1faa4d; --rose:#e0245e;
+  --glass:rgba(255,255,255,.52);
+  --glass-strong:rgba(255,255,255,.68);
+  --glass-soft:rgba(255,255,255,.34);
+  --glass-border:rgba(255,255,255,.75);
+  --glass-edge:rgba(23,23,43,.08);
+  --field:rgba(255,255,255,.55);
+  --spec:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.25),inset 1px 0 0 rgba(255,255,255,.35),inset -1px 0 0 rgba(255,255,255,.35);
+  --shadow:0 12px 34px rgba(38,32,92,.16);
+  --shadow-lg:0 26px 60px rgba(38,32,92,.24);
+  --radius:28px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --ink:#f5f5fa; --muted:#b9b9cf;
+    --glass:rgba(34,36,56,.46);
+    --glass-strong:rgba(44,46,70,.58);
+    --glass-soft:rgba(34,36,56,.32);
+    --glass-border:rgba(255,255,255,.28);
+    --glass-edge:rgba(0,0,0,.35);
+    --field:rgba(16,17,30,.42);
+    --spec:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(255,255,255,.08),inset 1px 0 0 rgba(255,255,255,.14),inset -1px 0 0 rgba(255,255,255,.14);
+    --shadow:0 14px 38px rgba(0,0,0,.42);
+    --shadow-lg:0 28px 64px rgba(0,0,0,.55);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);line-height:1.55;min-height:100vh;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  background:#dfe6fb;
+}
+/* Vibrant iOS-style wallpaper behind the glass */
+body::before{
+  content:"";position:fixed;inset:-12%;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(46% 38% at 12% 8%,rgba(96,140,255,.85),transparent 68%),
+    radial-gradient(42% 36% at 88% 4%,rgba(45,212,255,.75),transparent 68%),
+    radial-gradient(48% 42% at 96% 62%,rgba(255,92,199,.62),transparent 70%),
+    radial-gradient(44% 40% at 4% 88%,rgba(255,170,60,.66),transparent 70%),
+    radial-gradient(52% 44% at 52% 108%,rgba(124,92,255,.78),transparent 72%),
+    linear-gradient(160deg,#cdd9ff 0%,#e6e2ff 38%,#ffe3f1 72%,#fff0d9 100%);
+  animation:wallDrift 36s ease-in-out infinite alternate;
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.16'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme:dark){
+  body{background:#05060f}
+  body::before{
+    background:
+      radial-gradient(46% 38% at 12% 8%,rgba(37,72,220,.9),transparent 68%),
+      radial-gradient(42% 36% at 88% 4%,rgba(0,150,199,.8),transparent 68%),
+      radial-gradient(48% 42% at 96% 62%,rgba(190,24,140,.72),transparent 70%),
+      radial-gradient(44% 40% at 4% 88%,rgba(217,100,10,.66),transparent 70%),
+      radial-gradient(52% 44% at 52% 108%,rgba(88,40,220,.85),transparent 72%),
+      linear-gradient(160deg,#070a24 0%,#0d0a2e 42%,#1c0a2e 74%,#12081f 100%);
+  }
+}
+@keyframes wallDrift{from{transform:scale(1) translate(0,0)}to{transform:scale(1.09) translate(-1.6%,1.8%)}}
+::selection{background:rgba(0,122,255,.32)}
+a{color:var(--blue)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid rgba(0,122,255,.65);outline-offset:2px;border-radius:12px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+.mono{font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace}
+
+/* Shared Liquid Glass material */
+.nav,.hero,.card,.pill,.adslot,.why div,details,.panel,.howto,.no-results,footer .wrap{
+  background:linear-gradient(155deg,var(--glass-strong),var(--glass) 46%,var(--glass-soft));
+  -webkit-backdrop-filter:blur(26px) saturate(185%);
+  backdrop-filter:blur(26px) saturate(185%);
+  border:1px solid var(--glass-border);
+  box-shadow:var(--spec),var(--shadow);
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .nav,.hero,.card,.pill,.adslot,.why div,details,.panel,.howto,.no-results,footer .wrap{background:var(--glass-strong)}
+}
+
+/* Floating glass navigation pill */
+header{position:sticky;top:12px;z-index:50;padding:0 14px}
+.nav{display:flex;align-items:center;gap:12px;min-height:60px;max-width:1084px;margin:0 auto;padding:7px 10px 7px 16px;border-radius:999px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:1.24rem;letter-spacing:-.03em;min-height:44px}
+.logo-mark{width:38px;height:38px;border-radius:12px;position:relative;overflow:hidden;flex:none;display:grid;place-items:center;
+  background:linear-gradient(150deg,#5ac8fa,#007aff 48%,#7d3cff);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -8px 14px rgba(0,0,80,.28),0 6px 16px rgba(0,90,255,.4)}
+.logo-mark::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 52%)}
+.logo span em{font-style:normal;background:linear-gradient(92deg,#007aff,#7d3cff 58%,#ff2d92);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav-links{margin-left:auto;display:flex;gap:2px;align-items:center}
+.nav-links a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem;padding:10px 13px;border-radius:999px;min-height:44px;display:flex;align-items:center;transition:background .18s,color .18s}
+.nav-links a:hover{color:var(--ink);background:var(--glass-soft)}
+.nav-cta{background:linear-gradient(180deg,#2b95ff,#007aff 55%,#0066e0)!important;color:#fff!important;padding:10px 19px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -6px 12px rgba(0,40,120,.3),0 8px 20px rgba(0,110,255,.42)}
+.nav-cta:active{transform:scale(.96)}
+@media(max-width:640px){.nav-links a:not(.nav-cta){display:none}header{top:10px;padding:0 10px}}
+
+/* Hero glass panel */
+.hero{margin:26px 0 0;border-radius:40px;position:relative;overflow:hidden;padding:52px 40px 44px}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(60% 90% at 88% -10%,rgba(90,200,250,.4),transparent 62%),radial-gradient(55% 85% at -6% 112%,rgba(255,45,146,.3),transparent 62%)}
+.hero>*{position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 15px;border-radius:999px;font-size:.83rem;font-weight:700;color:var(--ink);
+  background:var(--glass-soft);border:1px solid var(--glass-border);box-shadow:var(--spec);
+  -webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%)}
+.hero-badge i{width:8px;height:8px;border-radius:50%;background:#30d158;box-shadow:0 0 0 4px rgba(48,209,88,.22);display:inline-block}
+.hero h1{margin:20px 0 12px;font-size:clamp(2.35rem,6vw,4rem);font-weight:800;line-height:1.04;letter-spacing:-.035em;max-width:14ch}
+.hero h1 .hl{background:linear-gradient(92deg,#007aff,#7d3cff 52%,#ff2d92);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0;max-width:56ch;color:var(--muted);font-size:1.08rem;font-weight:500}
+.searchbar{margin-top:28px;display:flex;gap:8px;max-width:640px;padding:6px;border-radius:999px;
+  background:var(--field);border:1px solid var(--glass-border);
+  box-shadow:inset 0 2px 10px rgba(23,23,60,.12),inset 0 1px 0 rgba(255,255,255,.5);
+  -webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%)}
+.searchbar input{flex:1;border:0;outline:0;padding:10px 16px;font-size:1rem;color:var(--ink);background:transparent;min-width:0;min-height:46px;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:999px}
+.searchbar input:focus{border:0;box-shadow:none}
+.searchbar input::placeholder{color:var(--muted);opacity:.85}
+.searchbar button{border:0;border-radius:999px;padding:0 26px;min-height:50px;font-weight:700;color:#fff;
+  background:linear-gradient(180deg,#2b95ff,#007aff 55%,#0066e0);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -6px 12px rgba(0,40,120,.3),0 8px 20px rgba(0,110,255,.42);
+  transition:transform .15s}
+.searchbar button:active{transform:scale(.96)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:26px;font-size:.93rem;color:var(--muted);font-weight:500}
+.hero-stats b{color:var(--ink);font-size:1.06rem}
+@media(max-width:640px){.hero{padding:36px 22px 32px;border-radius:32px}.searchbar button{padding:0 18px}}
+
+/* Sections, category pills, tool cards */
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:46px 0 6px;flex-wrap:wrap}
+.section-head h2{margin:0;font-size:clamp(1.55rem,3.6vw,2.15rem);font-weight:800;letter-spacing:-.03em}
+.section-head p{margin:5px 0 0;color:var(--muted);font-weight:500}
+.pills{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0 22px}
+.pill{border-radius:999px;color:var(--muted);font-weight:700;font-size:.93rem;padding:10px 18px;min-height:44px;transition:transform .15s,color .15s,background .15s}
+.pill:hover{color:var(--ink)}
+.pill:active{transform:scale(.95)}
+.pill.active{color:#fff;border-color:rgba(255,255,255,.5);
+  background:linear-gradient(180deg,#2b95ff,#007aff 55%,#0066e0);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -6px 12px rgba(0,40,120,.3),0 10px 24px rgba(0,110,255,.45)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:16px}
+@media(max-width:560px){.grid{grid-template-columns:1fr 1fr;gap:12px}}
+@media(max-width:400px){.grid{grid-template-columns:1fr}}
+.card{border-radius:var(--radius);padding:21px;text-align:left;width:100%;display:flex;flex-direction:column;gap:8px;min-height:44px;
+  position:relative;overflow:hidden;transition:transform .22s cubic-bezier(.34,1.4,.64,1),box-shadow .22s}
+.card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;
+  background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.42) 50%,transparent 68%)}
+.card:hover{transform:translateY(-4px) scale(1.012);box-shadow:var(--spec),var(--shadow-lg)}
+.card:hover::before{opacity:1}
+.card:active{transform:scale(.975)}
+/* iOS app-icon squircle tiles with gloss */
+.tile{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;color:#fff;flex:none;position:relative;overflow:hidden;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -10px 16px rgba(0,0,40,.26),0 9px 20px rgba(20,20,70,.3)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.48),rgba(255,255,255,0) 54%);pointer-events:none}
+.tile svg{width:28px;height:28px;position:relative;z-index:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.28))}
+.card h3{margin:5px 0 0;font-size:1.08rem;font-weight:750;letter-spacing:-.02em}
+.card p{margin:0;color:var(--muted);font-size:.91rem;line-height:1.48;flex:1}
+.card .open{font-weight:750;font-size:.9rem;color:var(--blue);display:flex;align-items:center;gap:6px}
+.tag{align-self:flex-start;font-size:.68rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);
+  background:var(--glass-soft);border:1px solid var(--glass-border);box-shadow:inset 0 1px 0 rgba(255,255,255,.5);
+  padding:4px 10px;border-radius:999px}
+.no-results{display:none;text-align:center;padding:46px 20px;color:var(--muted);border-radius:var(--radius)}
+.no-results.show{display:block}
+
+/* Ad slot */
+.adslot{margin:36px 0 0;border-style:dashed;border-radius:var(--radius);min-height:112px;display:grid;place-items:center;text-align:center;padding:18px;color:var(--muted)}
+.adslot small{display:block;font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;font-weight:700}
+.adslot span{font-size:.93rem}
+
+/* Why + FAQ */
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:22px}
+.why div{border-radius:var(--radius);padding:23px}
+.why h3{margin:0 0 6px;font-size:1.04rem;font-weight:750;letter-spacing:-.015em}
+.why p{margin:0;color:var(--muted);font-size:.94rem}
+.faq{margin-top:22px;display:grid;gap:11px}
+details{border-radius:22px;padding:4px 20px}
+summary{cursor:pointer;font-weight:700;padding:15px 0;min-height:44px;display:flex;align-items:center;letter-spacing:-.01em}
+details p{margin:0 0 17px;color:var(--muted)}
+
+/* Tool view */
+#toolView{display:none;padding:26px 0 10px}
+#toolView.show{display:block}
+#homeView.hide{display:none}
+.back{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--glass-border);color:var(--blue);font-weight:750;
+  padding:10px 18px;min-height:44px;font-size:.97rem;border-radius:999px;background:var(--glass);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
+  box-shadow:var(--spec),var(--shadow);transition:transform .15s}
+.back:active{transform:scale(.95)}
+.crumbs{color:var(--muted);font-size:.89rem;margin:16px 0 0;font-weight:500}
+.crumbs b{color:var(--ink)}
+.tool-head h1{margin:8px 0 8px;font-size:clamp(1.9rem,5vw,2.8rem);font-weight:800;letter-spacing:-.033em;line-height:1.08}
+.tool-head p{margin:0;color:var(--muted);max-width:68ch;font-size:1.02rem;font-weight:500}
+.panel{border-radius:32px;padding:27px;margin-top:22px}
+@media(max-width:560px){.panel{padding:21px 18px;border-radius:26px}}
+.panel h2{margin:0 0 15px;font-size:1.18rem;font-weight:750;letter-spacing:-.02em}
+label.lbl{display:block;font-weight:700;font-size:.9rem;margin:17px 0 8px}
+label.lbl:first-child{margin-top:0}
+input[type=text],input[type=number],input[type=date],input[type=url],select,textarea{
+  width:100%;border:1px solid var(--glass-border);background:var(--field);border-radius:16px;
+  padding:13px 15px;font-size:1rem;min-height:50px;outline:none;color:var(--ink);
+  box-shadow:inset 0 2px 8px rgba(23,23,60,.1),inset 0 1px 0 rgba(255,255,255,.45);
+  -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+  transition:border-color .15s,box-shadow .15s}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:.85}
+input:focus,select:focus,textarea:focus{border-color:rgba(0,122,255,.7);box-shadow:inset 0 2px 8px rgba(23,23,60,.08),0 0 0 4px rgba(0,122,255,.28)}
+textarea{resize:vertical;line-height:1.55}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.row>*{flex:1;min-width:140px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--glass-border);
+  border-radius:999px;padding:13px 22px;font-weight:750;font-size:.98rem;min-height:52px;text-decoration:none;
+  transition:transform .15s,filter .15s}
+.btn:active{transform:scale(.965)}
+.btn-primary{background:linear-gradient(180deg,#2b95ff,#007aff 55%,#0066e0);color:#fff;border-color:rgba(255,255,255,.45);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -7px 14px rgba(0,40,120,.3),0 12px 26px rgba(0,110,255,.45)}
+.btn-primary:hover{filter:brightness(1.06)}
+.btn-ghost{background:linear-gradient(155deg,var(--glass-strong),var(--glass-soft));color:var(--ink);
+  -webkit-backdrop-filter:blur(18px) saturate(175%);backdrop-filter:blur(18px) saturate(175%);
+  box-shadow:var(--spec),var(--shadow)}
+.btn-teal{background:linear-gradient(180deg,#2fd4c4,#00a699 55%,#00857b);color:#fff;border-color:rgba(255,255,255,.45);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -7px 14px rgba(0,60,55,.32),0 12px 26px rgba(0,160,150,.42)}
+.btn-teal:hover{filter:brightness(1.06)}
+.btn-row{display:flex;gap:11px;flex-wrap:wrap;margin-top:19px}
+.btn-row .btn{flex:1;min-width:130px}
+.result{background:var(--glass-soft);border:1px solid var(--glass-border);border-radius:20px;padding:17px;margin-top:19px;word-break:break-word;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.result:empty{display:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px;margin-top:19px}
+.stat{background:var(--glass-soft);border:1px solid var(--glass-border);border-radius:20px;padding:15px;text-align:center;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.stat b{display:block;font-size:1.5rem;letter-spacing:-.02em;font-family:ui-monospace,"SF Mono",Menlo,monospace}
+.stat span{font-size:.8rem;color:var(--muted);font-weight:600}
+.checks{display:flex;flex-wrap:wrap;gap:9px;margin-top:8px}
+.check{display:inline-flex;align-items:center;gap:8px;background:var(--glass-soft);border:1px solid var(--glass-border);
+  border-radius:999px;padding:10px 16px;font-weight:650;font-size:.93rem;cursor:pointer;min-height:46px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5);transition:background .15s,color .15s,transform .15s}
+.check:active{transform:scale(.96)}
+.check:has(input:checked){background:linear-gradient(180deg,#2b95ff,#007aff 60%,#0066e0);color:#fff;border-color:rgba(255,255,255,.45);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 20px rgba(0,110,255,.4)}
+.check input{width:18px;height:18px;accent-color:var(--blue);margin:0}
+.check:has(input:checked) input{accent-color:#fff}
+/* iOS slider */
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:7px;border-radius:99px;
+  background:linear-gradient(90deg,rgba(0,122,255,.75),rgba(125,60,255,.75));
+  box-shadow:inset 0 1px 3px rgba(10,10,50,.35)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;margin-top:-11.5px;
+  background:linear-gradient(180deg,#ffffff,#e9e9f2);border:1px solid rgba(0,0,0,.06);
+  box-shadow:0 3px 10px rgba(10,10,50,.35),inset 0 1px 0 #fff}
+input[type=range]::-moz-range-track{height:7px;border-radius:99px;background:linear-gradient(90deg,rgba(0,122,255,.75),rgba(125,60,255,.75))}
+input[type=range]::-moz-range-thumb{width:29px;height:29px;border-radius:50%;background:linear-gradient(180deg,#ffffff,#e9e9f2);
+  border:1px solid rgba(0,0,0,.06);box-shadow:0 3px 10px rgba(10,10,50,.35)}
+.range-val{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-weight:700;color:var(--blue)}
+.drop{border:2px dashed var(--glass-border);border-radius:24px;padding:34px 18px;text-align:center;color:var(--muted);cursor:pointer;
+  background:var(--glass-soft);box-shadow:inset 0 1px 0 rgba(255,255,255,.5);transition:border-color .15s,color .15s,transform .15s}
+.drop:hover,.drop.over{border-color:var(--blue);color:var(--blue)}
+.drop:active{transform:scale(.99)}
+.drop b{color:var(--ink);display:block;font-size:1.07rem;margin-bottom:4px}
+.preview-img{max-width:100%;max-height:320px;border-radius:20px;border:1px solid var(--glass-border);display:block;margin:15px auto 0;box-shadow:var(--shadow)}
+.meter{height:11px;border-radius:99px;background:var(--glass-soft);overflow:hidden;margin-top:11px;border:1px solid var(--glass-border);
+  box-shadow:inset 0 1px 4px rgba(10,10,50,.22)}
+.meter i{display:block;height:100%;width:0;border-radius:99px;transition:width .3s,background .3s;box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.howto{margin-top:22px;border-radius:28px;padding:24px 26px}
+.howto h2{margin:0 0 11px;font-size:1.14rem;font-weight:750;letter-spacing:-.02em}
+.howto ol{margin:0;padding-left:22px;color:var(--muted)}
+.howto li{margin:7px 0}
+.related{margin-top:30px}
+.related h2{font-size:1.3rem;font-weight:800;letter-spacing:-.025em;margin:0 0 15px}
+.fancy-list{display:grid;gap:11px;margin-top:19px}
+.fancy-item{display:flex;align-items:center;gap:12px;background:var(--glass-soft);border:1px solid var(--glass-border);
+  border-radius:20px;padding:13px 15px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.fancy-item div{flex:1;min-width:0}
+.fancy-item small{display:block;color:var(--muted);font-weight:700;font-size:.72rem;text-transform:uppercase;letter-spacing:.07em}
+.fancy-item span{display:block;font-size:1.09rem;word-break:break-word}
+.copy-btn{flex:none;border:1px solid var(--glass-border);border-radius:999px;font-weight:750;padding:10px 18px;min-height:44px;color:#fff;
+  background:linear-gradient(180deg,#2b95ff,#007aff 60%,#0066e0);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 7px 18px rgba(0,110,255,.38);transition:transform .15s}
+.copy-btn:active{transform:scale(.94)}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:10px;margin-top:15px}
+.swatch{border:1px solid var(--glass-border);border-radius:16px;overflow:hidden;cursor:pointer;padding:0;background:var(--glass-soft);
+  min-height:44px;box-shadow:var(--shadow);transition:transform .15s}
+.swatch:active{transform:scale(.94)}
+.swatch i{display:block;height:44px;box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
+.swatch span{display:block;font-size:.68rem;font-family:ui-monospace,"SF Mono",Menlo,monospace;padding:5px 2px}
+.big-color{height:112px;border-radius:22px;border:1px solid var(--glass-border);margin-top:17px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),var(--shadow)}
+input[type=color]{width:66px;height:54px;border:1px solid var(--glass-border);border-radius:16px;background:var(--field);
+  padding:5px;cursor:pointer;flex:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.bmi-bar{position:relative;height:16px;border-radius:99px;margin:28px 0 9px;
+  background:linear-gradient(90deg,#38bdf8 0 18%,#22c55e 18% 48%,#f59e0b 48% 72%,#ef4444 72% 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -3px 6px rgba(0,0,0,.18)}
+.bmi-pin{position:absolute;top:-7px;width:7px;height:30px;background:var(--ink);border-radius:4px;transform:translateX(-50%);transition:left .3s;
+  box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.bmi-labels{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);font-weight:600}
+.err{color:var(--rose);font-weight:700}
+.ok{color:var(--green);font-weight:700}
+/* iOS segmented control */
+.seg{display:flex;background:var(--field);border:1px solid var(--glass-border);border-radius:16px;padding:4px;gap:4px;
+  box-shadow:inset 0 2px 8px rgba(23,23,60,.12)}
+.seg button{flex:1;border:0;background:transparent;font-weight:700;padding:10px;border-radius:12px;min-height:44px;color:var(--muted);transition:background .18s,color .18s}
+.seg button.active{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(240,240,248,.9));color:#17172b;
+  box-shadow:0 3px 10px rgba(10,10,50,.22),inset 0 1px 0 #fff}
+#qrOut{display:grid;place-items:center;padding:10px 0}
+#qrOut img,#qrOut canvas{max-width:100%;height:auto;border-radius:14px;box-shadow:var(--shadow)}
+
+/* Footer glass panel */
+footer{margin-top:60px;padding:0 14px calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+footer .wrap{border-radius:36px;padding:34px 32px 26px}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:26px}
+@media(max-width:700px){.foot-grid{grid-template-columns:1fr 1fr}footer .wrap{padding:28px 22px 22px;border-radius:30px}}
+footer h3{margin:0 0 10px;font-size:1rem;font-weight:750;letter-spacing:-.015em}
+footer p,footer a{color:var(--muted);font-size:.94rem}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+footer ul a{text-decoration:none;display:inline-block;padding:5px 0;min-height:32px}
+footer ul a:hover{color:var(--blue)}
+.foot-bottom{margin-top:28px;padding-top:18px;border-top:1px solid var(--glass-border);color:var(--muted);font-size:.88rem;
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+/* iOS-style toast */
+#toast{position:fixed;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,90px) scale(.94);opacity:0;color:#fff;font-weight:700;padding:14px 24px;border-radius:999px;z-index:100;
+  background:linear-gradient(155deg,rgba(58,58,78,.72),rgba(28,28,42,.78));
+  -webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
+  border:1px solid rgba(255,255,255,.35);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 18px 44px rgba(0,0,20,.4);
+  transition:transform .32s cubic-bezier(.34,1.45,.64,1),opacity .25s;max-width:92vw;text-align:center;pointer-events:none}
+#toast.show{transform:translate(-50%,0) scale(1);opacity:1}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+  body::before{animation:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#" id="logoHome" aria-label="Toolvaxa home">
+      <span class="logo-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10l8-6 8 6v10"/><circle cx="12" cy="15" r="2.6" fill="#2dd4bf" stroke="none"/></svg></span>
+      <span>Tool<em>vaxa</em></span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#tools" data-home-link>All Tools</a>
+      <a href="#faq" data-home-link>FAQ</a>
+      <a href="#tools" class="nav-cta" data-home-link>Start Free</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ================= HOME ================= -->
+<div id="homeView">
+  <section class="hero">
+    <span class="hero-badge"><i></i> 100% free · No sign-up · Works worldwide</span>
+    <h1>Free online tools that <span class="hl">just work.</span></h1>
+    <p>Compress images, create QR codes, generate strong passwords, count words and calculate anything — right in your browser, on any phone or computer, anywhere in the world.</p>
+    <form class="searchbar" id="searchForm" role="search">
+      <input type="text" id="searchInput" placeholder="Search tools… try “QR”, “password”, “BMI”" aria-label="Search tools" autocomplete="off">
+      <button type="submit">Search</button>
+    </form>
+    <div class="hero-stats">
+      <span><b>12</b> free tools</span>
+      <span><b>0</b> sign-ups needed</span>
+      <span><b>100%</b> private — files never leave your device</span>
+    </div>
+  </section>
+
+  <section id="tools">
+    <div class="section-head">
+      <div>
+        <h2>All free tools</h2>
+        <p>Pick a tool and start instantly. Everything runs on your device.</p>
+      </div>
+    </div>
+    <div class="pills" id="catPills" role="tablist" aria-label="Tool categories">
+      <button class="pill active" data-cat="all">All Tools</button>
+      <button class="pill" data-cat="image">Image</button>
+      <button class="pill" data-cat="text">Text</button>
+      <button class="pill" data-cat="generator">Generators</button>
+      <button class="pill" data-cat="calculator">Calculators</button>
+      <button class="pill" data-cat="converter">Converters</button>
+      <button class="pill" data-cat="developer">Developer</button>
+    </div>
+
+    <div class="grid" id="toolGrid">
+      <button class="card" data-tool="image-compressor" data-cat="image" data-keywords="image compressor resize photo jpg png webp reduce size kb compress picture">
+        <span class="tile" style="background:linear-gradient(135deg,#e11d48,#f97316)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg></span>
+        <span class="tag">Image</span><h3>Image Compressor</h3>
+        <p>Shrink JPG, PNG and WebP photos to a smaller file size with adjustable quality.</p>
+        <span class="open">Open tool →</span>
+      </button>
+
+      <button class="card" data-tool="qr-generator" data-cat="generator" data-keywords="qr code generator create qr link url wifi download">
+        <span class="tile" style="background:linear-gradient(135deg,#141b2e,#4f46e5)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg></span>
+        <span class="tag">Generator</span><h3>QR Code Generator</h3>
+        <p>Turn any link or text into a QR code and download it as a PNG image.</p>
+        <span class="open">Open tool →</span>
+      </button>
+
+      <button class="card" data-tool="password-generator" data-cat="generator" data-keywords="password generator strong secure random create password">
+        <span class="tile" style="background:linear-gradient(135deg,#0d9488,#22c55e)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1.6" fill="currentColor"/></svg></span>
+        <span class="tag">Generator</span><h3>Password Generator</h3>
+        <p>Create strong, random passwords with letters, numbers and symbols.</p>
+        <span class="open">Open tool →</span>
+      </button>
+
+      <button class="card" data-tool="word-counter" data-cat="text" data-keywords="word counter character count words letters sentences reading time text">
+        <span class="tile" style="background:linear-gradient(135deg,#0284c7,#38bdf8)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h13"/></svg></span>
+        <span class="tag">Text</span><h3>Word Counter</h3>
+        <p>Count words, characters, sentences and reading time as you type.</p>
+        <span class="open">Open tool →</span>
+      </button>
+
+      <button class="card" data-tool="case-converter" data-cat="text" data-keywords="case converter uppercase lowercase title case sentence capitalize text">
+        <span class="tile" style="background:linear-gradient(135deg,#7c3aed,#c026d3)"><svg viewBox="0 0 24 24" fill="currentColor"><text x="2" y="18" font-size="15" font-weight="800" font-family="inherit">Aa</text></svg></span>
+        <span class="tag">Text</span><h3>Case Converter</h3>
+        <p>Convert text to UPPERCASE, lowercase, Title Case, Sentence case and more.</p>
+        <span class="open">Open tool →</span>
+      </button>
+
+      <button class="card" data-tool="fancy-text" data-cat="text generator" data-keywords="fancy text generator stylish fonts copy paste instagram bio name unicode">
+        <span class="tile" style="background:linear-gradient(135deg,#db2777,#f59e0b)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>
+        <span class="tag">Text</span><h3>Fancy Text Generator</h3>
+        <p>Stylish Unicode fonts for Instagram, TikTok, WhatsApp and game names — copy &amp; paste.</p>
+        <span class="open">Open tool →</span>
+      </button>
+
+      <button class="card" data-tool="age-calculator" data-cat="calculator" data-keywords="age calculator date of birth how old birthday years months days">
+        <span class="tile" style="background:linear-gradient(135deg,#d97706,#f59e0b)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+        <span class="tag">Calculator</span><h3>Age Calculator</h3>
+        <p>Find your exact age in years, months and days, plus your next birthday.</p>
+        <span class="open">Open tool →</span>
+      </button>
+
+      <button class="card" data-tool="percentage-calculator" data-cat="calculator" data-keywords="percentage calculator percent discount increase decrease maths">
+        <span class="tile" style="background:linear-gradient(135deg,#0891b2,#2dd4bf)"><svg viewBox="0 0 24 24" fill="currentColor"><text x="3" y="19" font-size="19" font-weight="800" font-family="inherit">%</text></svg></span>
+        <span class="tag">Calculator</span><h3>Percentage Calculator</h3>
+        <p>Work out percentages, discounts, increases and decreases in seconds.</p>
+        <span class="open">Open tool →</span>
+      </button>
+
+      <button class="card" data-tool="bmi-calculator" data-cat="calculator" data-keywords="bmi calculator body mass index weight height health healthy">
+        <span class="tile" style="background:linear-gradient(135deg,#16a34a,#84cc16)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg></span>
+        <span class="tag">Calculator</span><h3>BMI Calculator</h3>
+        <p>Check your Body Mass Index and healthy weight range for your height.</p>
+        <span class="open">Open tool →</span>
+      </button>
+
+      <button class="card" data-tool="unit-converter" data-cat="converter" data-keywords="unit converter length weight temperature km miles kg pounds celsius fahrenheit">
+        <span class="tile" style="background:linear-gradient(135deg,#4f46e5,#0284c7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4"/></svg></span>
+        <span class="tag">Converter</span><h3>Unit Converter</h3>
+        <p>Convert length, weight, temperature, speed, volume, area and data.</p>
+        <span class="open">Open tool →</span>
+      </button>
+
+      <button class="card" data-tool="color-converter" data-cat="converter developer" data-keywords="color picker hex rgb hsl converter palette shades design">
+        <span class="tile" style="background:conic-gradient(from 40deg,#ef4444,#f59e0b,#22c55e,#0284c7,#7c3aed,#ef4444)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="3.2" fill="#fff" stroke="none"/></svg></span>
+        <span class="tag">Converter</span><h3>Color Picker &amp; Converter</h3>
+        <p>Pick any color and get HEX, RGB, HSL codes plus matching shades.</p>
+        <span class="open">Open tool →</span>
+      </button>
+
+      <button class="card" data-tool="json-formatter" data-cat="developer" data-keywords="json formatter validator beautify minify developer code">
+        <span class="tile" style="background:linear-gradient(135deg,#334155,#0f172a)"><svg viewBox="0 0 24 24" fill="currentColor"><text x="1" y="18" font-size="14" font-weight="800" font-family="monospace">{ }</text></svg></span>
+        <span class="tag">Developer</span><h3>JSON Formatter</h3>
+        <p>Format, validate and minify JSON data with clear error messages.</p>
+        <span class="open">Open tool →</span>
+      </button>
+    </div>
+    <div class="no-results" id="noResults">
+      <b>No tools found.</b><br>Try a different word — for example “image”, “calculator” or “text”.
+    </div>
+  </section>
+
+  <div class="adslot" aria-label="Advertisement">
+    <div><small>Advertisement</small><span>Your ad could be here — this space is reserved for ads.</span></div>
+  </div>
+
+  <section>
+    <div class="section-head"><div><h2>Why people use Toolvaxa</h2><p>Simple tools, done properly.</p></div></div>
+    <div class="why">
+      <div><h3>Free, forever</h3><p>Every tool is completely free with no limits, no trials and no account to create.</p></div>
+      <div><h3>Private by design</h3><p>Your photos, passwords and text are processed on your own device. Nothing is uploaded to a server.</p></div>
+      <div><h3>Fast on any phone</h3><p>Lightweight pages that open quickly on mobile data and work on phones, tablets and computers.</p></div>
+      <div><h3>Works worldwide</h3><p>Metric and imperial units, every currency style of maths, and tools people search for in every country.</p></div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="section-head"><div><h2>Frequently asked questions</h2></div></div>
+    <div class="faq">
+      <details><summary>Are these tools really free?</summary><p>Yes. All 12 tools are free to use as often as you like, with no sign-up and no hidden charges. The site is supported by advertising.</p></details>
+      <details><summary>Do I need to create an account?</summary><p>No. Open a tool and start using it immediately — there is no registration, login or email required.</p></details>
+      <details><summary>Are my files and data safe?</summary><p>Yes. Tools like the Image Compressor and Password Generator run entirely inside your browser. Your files and text never leave your device, so there is nothing for anyone to see or store.</p></details>
+      <details><summary>Do the tools work on my phone?</summary><p>Yes. Every tool is designed mobile-first and works on Android, iPhone, tablets, laptops and desktop computers.</p></details>
+      <details><summary>Can I use the results commercially?</summary><p>Yes. QR codes, compressed images, passwords and text you create here are yours to use anywhere, including for business.</p></details>
+    </div>
+  </section>
+</div>
+
+<!-- ================= TOOL VIEW ================= -->
+<div id="toolView">
+  <button class="back" id="backBtn">← All tools</button>
+  <p class="crumbs">Home / <span id="crumbCat">Tools</span> / <b id="crumbName">Tool</b></p>
+  <div class="tool-head">
+    <h1 id="toolTitle">Tool</h1>
+    <p id="toolDesc"></p>
+  </div>
+  <div id="toolPanels"></div>
+  <div class="adslot" aria-label="Advertisement">
+    <div><small>Advertisement</small><span>Your ad could be here — this space is reserved for ads.</span></div>
+  </div>
+  <section class="related">
+    <h2>Related tools</h2>
+    <div class="grid" id="relatedGrid"></div>
+  </section>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>Toolvaxa</h3>
+        <p>Free online tools for everyone, everywhere. Fast, private and easy to use on any device — no sign-up, ever.</p>
+      </div>
+      <div>
+        <h3>Popular tools</h3>
+        <ul>
+          <li><a href="#image-compressor" data-tool-link="image-compressor">Image Compressor</a></li>
+          <li><a href="#qr-generator" data-tool-link="qr-generator">QR Code Generator</a></li>
+          <li><a href="#password-generator" data-tool-link="password-generator">Password Generator</a></li>
+          <li><a href="#word-counter" data-tool-link="word-counter">Word Counter</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Calculators</h3>
+        <ul>
+          <li><a href="#age-calculator" data-tool-link="age-calculator">Age Calculator</a></li>
+          <li><a href="#percentage-calculator" data-tool-link="percentage-calculator">Percentage Calculator</a></li>
+          <li><a href="#bmi-calculator" data-tool-link="bmi-calculator">BMI Calculator</a></li>
+          <li><a href="#unit-converter" data-tool-link="unit-converter">Unit Converter</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> Toolvaxa. All tools run privately in your browser.</span>
+      <span>Made for the whole world 🌍</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var toastTimer;
+function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2200)}
+function copyText(text,msg){
+  function done(){toast(msg||"Copied to clipboard ✓")}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback()})}
+  else fallback();
+  function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){toast("Copy failed — select and copy manually")}document.body.removeChild(ta)}
+}
+function downloadBlob(blob,name){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},400)}
+function fmtBytes(n){if(n<1024)return n+" B";if(n<1048576)return (n/1024).toFixed(1)+" KB";return (n/1048576).toFixed(2)+" MB"}
+function fmtNum(n){return Number(n).toLocaleString("en-US")}
+
+/* ---------------- Tool catalogue ---------------- */
+var TOOLS={
+"image-compressor":{name:"Image Compressor",cat:"Image",desc:"Reduce the file size of JPG, PNG and WebP images online for free. Perfect for websites, email, forms and social media uploads — your photo never leaves your device.",related:["qr-generator","color-converter","unit-converter"]},
+"qr-generator":{name:"QR Code Generator",cat:"Generators",desc:"Create a QR code for any website link, text, phone number or message. Choose your colors and size, then download a crisp PNG — free for personal and business use.",related:["image-compressor","fancy-text","password-generator"]},
+"password-generator":{name:"Password Generator",cat:"Generators",desc:"Generate a strong, random password instantly. Passwords are created on your device with a secure random generator and are never sent anywhere.",related:["qr-generator","word-counter","json-formatter"]},
+"word-counter":{name:"Word Counter",cat:"Text",desc:"Count words, characters, sentences and paragraphs in real time. Great for essays, articles, social media posts and SEO content.",related:["case-converter","fancy-text","json-formatter"]},
+"case-converter":{name:"Case Converter",cat:"Text",desc:"Convert text between UPPERCASE, lowercase, Title Case, Sentence case, aLtErNaTiNg case and more — one click, then copy.",related:["word-counter","fancy-text","json-formatter"]},
+"fancy-text":{name:"Fancy Text Generator",cat:"Text",desc:"Turn plain text into stylish Unicode fonts for Instagram bios, TikTok, WhatsApp, Discord and game usernames. Just type, tap Copy, and paste anywhere.",related:["case-converter","word-counter","qr-generator"]},
+"age-calculator":{name:"Age Calculator",cat:"Calculators",desc:"Enter a date of birth to find the exact age in years, months and days — plus total days lived and the countdown to the next birthday.",related:["percentage-calculator","bmi-calculator","unit-converter"]},
+"percentage-calculator":{name:"Percentage Calculator",cat:"Calculators",desc:"Solve the three percentage questions everyone asks: percent of a number, what percent one number is of another, and percentage increase or decrease.",related:["age-calculator","bmi-calculator","unit-converter"]},
+"bmi-calculator":{name:"BMI Calculator",cat:"Calculators",desc:"Calculate your Body Mass Index from height and weight (metric or imperial) and see your healthy weight range.",related:["age-calculator","percentage-calculator","unit-converter"]},
+"unit-converter":{name:"Unit Converter",cat:"Converters",desc:"Convert length, weight, temperature, volume, speed, area and digital storage between metric and imperial units, instantly.",related:["percentage-calculator","color-converter","bmi-calculator"]},
+"color-converter":{name:"Color Picker & Converter",cat:"Converters",desc:"Pick any color to get its HEX, RGB, HSL and CMYK codes, with matching tints and shades you can copy with one tap.",related:["image-compressor","json-formatter","unit-converter"]},
+"json-formatter":{name:"JSON Formatter & Validator",cat:"Developer",desc:"Beautify messy JSON, check it for errors with a clear message, or minify it down to one line. Runs fully in your browser.",related:["word-counter","color-converter","password-generator"]}
+};
+
+/* ---------------- Router ---------------- */
+var currentTool=null;
+function showHome(scrollTo){
+  currentTool=null;
+  $("#toolView").classList.remove("show");
+  $("#homeView").classList.remove("hide");
+  document.title="Toolvaxa — Free Online Tools | Image Compressor, QR Generator, Calculators & More";
+  if(scrollTo){var el=$(scrollTo);if(el)el.scrollIntoView({behavior:"smooth"})}
+  else window.scrollTo({top:0});
+}
+function showTool(id){
+  var meta=TOOLS[id];if(!meta)return showHome();
+  currentTool=id;
+  $("#homeView").classList.add("hide");
+  $("#toolView").classList.add("show");
+  $("#toolTitle").textContent=meta.name;
+  $("#toolDesc").textContent=meta.desc;
+  $("#crumbCat").textContent=meta.cat;
+  $("#crumbName").textContent=meta.name;
+  document.title=meta.name+" — Free Online Tool | Toolvaxa";
+  $("#toolPanels").innerHTML=PANELS[id]||"";
+  if(INIT[id])INIT[id]();
+  renderRelated(meta.related);
+  window.scrollTo({top:0});
+}
+function renderRelated(ids){
+  var grid=$("#relatedGrid");grid.innerHTML="";
+  ids.forEach(function(id){
+    var src=document.querySelector('.card[data-tool="'+id+'"]');
+    if(!src)return;
+    var clone=src.cloneNode(true);
+    clone.addEventListener("click",function(){location.hash=id});
+    grid.appendChild(clone);
+  });
+}
+function route(){
+  var h=location.hash.replace(/^#/,"");
+  if(TOOLS[h])showTool(h);
+  else if(h==="tools"||h==="faq"){showHome("#"+h)}
+  else if(h===""){showHome()}
+}
+window.addEventListener("hashchange",route);
+$("#backBtn").addEventListener("click",function(){history.pushState(null,""," ");showHome("#tools")});
+$("#logoHome").addEventListener("click",function(e){e.preventDefault();history.pushState(null,""," ");showHome()});
+$$("[data-home-link]").forEach(function(a){a.addEventListener("click",function(){if(currentTool){showHome()}})});
+$$(".card[data-tool]").forEach(function(c){c.addEventListener("click",function(){location.hash=c.getAttribute("data-tool")})});
+
+/* ---------------- Search & categories ---------------- */
+var activeCat="all";
+function applyFilter(){
+  var q=$("#searchInput").value.trim().toLowerCase(),visible=0;
+  $$("#toolGrid .card").forEach(function(c){
+    var cats=(c.getAttribute("data-cat")||"").split(" ");
+    var hay=(c.textContent+" "+(c.getAttribute("data-keywords")||"")).toLowerCase();
+    var show=(activeCat==="all"||cats.indexOf(activeCat)>-1)&&(!q||hay.indexOf(q)>-1);
+    c.style.display=show?"":"none";if(show)visible++;
+  });
+  $("#noResults").classList.toggle("show",visible===0);
+}
+$("#searchInput").addEventListener("input",applyFilter);
+$("#searchForm").addEventListener("submit",function(e){e.preventDefault();applyFilter();$("#tools").scrollIntoView({behavior:"smooth"})});
+$$("#catPills .pill").forEach(function(p){p.addEventListener("click",function(){
+  $$("#catPills .pill").forEach(function(x){x.classList.remove("active")});
+  p.classList.add("active");activeCat=p.getAttribute("data-cat");applyFilter();
+})});
+$("#year").textContent=new Date().getFullYear();
+
+/* ---------------- Panels ---------------- */
+var PANELS={},INIT={};
+function howto(title,steps){
+  return '<section class="howto"><h2>'+title+'</h2><ol>'+steps.map(function(s){return "<li>"+s+"</li>"}).join("")+"</ol></section>";
+}
+
+/* ===== 1. Image Compressor ===== */
+PANELS["image-compressor"]=
+'<section class="panel"><h2>Compress your image</h2>'+
+'<div class="drop" id="imgDrop" tabindex="0" role="button" aria-label="Choose an image"><b>Tap to choose an image</b>or drag &amp; drop it here<br><small>JPG, PNG or WebP · processed privately on your device</small></div>'+
+'<input type="file" id="imgFile" accept="image/*" hidden>'+
+'<div id="imgControls" style="display:none">'+
+'<img class="preview-img" id="imgPreview" alt="Your image preview">'+
+'<div class="stats"><div class="stat"><b id="imgOrigSize">—</b><span>Original size</span></div><div class="stat"><b id="imgDims">—</b><span>Dimensions</span></div><div class="stat"><b id="imgNewSize">—</b><span>New size</span></div><div class="stat"><b id="imgSaved">—</b><span>Saved</span></div></div>'+
+'<label class="lbl" for="imgQuality">Quality: <span class="range-val" id="imgQualityVal">75%</span></label>'+
+'<input type="range" id="imgQuality" min="10" max="100" value="75">'+
+'<div class="row"><div><label class="lbl" for="imgMaxW">Max width</label><select id="imgMaxW"><option value="0">Original width</option><option value="1920">1920 px (Full HD)</option><option value="1280">1280 px</option><option value="1024">1024 px</option><option value="800">800 px</option><option value="600">600 px</option><option value="400">400 px</option></select></div>'+
+'<div><label class="lbl" for="imgFormat">Output format</label><select id="imgFormat"><option value="image/jpeg">JPG — smallest for photos</option><option value="image/webp">WebP — modern &amp; small</option><option value="image/png">PNG — lossless</option></select></div></div>'+
+'<div class="btn-row"><button class="btn btn-primary" id="imgDownload">⬇ Download compressed image</button><button class="btn btn-ghost" id="imgReset">Choose another</button></div>'+
+'</div></section>'+
+howto("How to compress an image",["Tap the box above and choose a photo from your phone or computer.","Move the quality slider — 70–80% is the sweet spot for most photos. Lower quality means a smaller file.","Optionally set a max width and output format. The new size updates instantly.","Tap Download. Your original photo is never uploaded anywhere."]);
+
+INIT["image-compressor"]=function(){
+  var file=null,img=new Image(),outBlob=null,outName="compressed.jpg";
+  var drop=$("#imgDrop"),input=$("#imgFile");
+  drop.addEventListener("click",function(){input.click()});
+  drop.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();input.click()}});
+  ["dragover","dragenter"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("over")})});
+  ["dragleave","drop"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove("over")})});
+  drop.addEventListener("drop",function(e){if(e.dataTransfer.files[0])load(e.dataTransfer.files[0])});
+  input.addEventListener("change",function(){if(input.files[0])load(input.files[0])});
+  function load(f){
+    if(!/^image\//.test(f.type)){toast("Please choose an image file");return}
+    file=f;
+    var url=URL.createObjectURL(f);
+    img.onload=function(){
+      $("#imgControls").style.display="block";
+      drop.style.display="none";
+      $("#imgPreview").src=url;
+      $("#imgOrigSize").textContent=fmtBytes(f.size);
+      $("#imgDims").textContent=img.naturalWidth+"×"+img.naturalHeight;
+      compress();
+    };
+    img.src=url;
+  }
+  function compress(){
+    if(!file)return;
+    var q=Number($("#imgQuality").value)/100;
+    $("#imgQualityVal").textContent=$("#imgQuality").value+"%";
+    var maxW=Number($("#imgMaxW").value);
+    var w=img.naturalWidth,h=img.naturalHeight;
+    if(maxW&&w>maxW){h=Math.round(h*maxW/w);w=maxW}
+    var canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;
+    var ctx=canvas.getContext("2d");
+    var fmt=$("#imgFormat").value;
+    if(fmt==="image/jpeg"){ctx.fillStyle="#ffffff";ctx.fillRect(0,0,w,h)}
+    ctx.drawImage(img,0,0,w,h);
+    canvas.toBlob(function(blob){
+      if(!blob){toast("This browser cannot create that format — try JPG");return}
+      outBlob=blob;
+      var ext=fmt==="image/png"?"png":fmt==="image/webp"?"webp":"jpg";
+      outName=file.name.replace(/\.[^.]+$/,"")+"-compressed."+ext;
+      $("#imgNewSize").textContent=fmtBytes(blob.size);
+      var saved=Math.round((1-blob.size/file.size)*100);
+      $("#imgSaved").textContent=(saved>0?saved+"%":"0%");
+      $("#imgPreview").src=URL.createObjectURL(blob);
+    },fmt,q);
+  }
+  ["imgQuality","imgMaxW","imgFormat"].forEach(function(id){$("#"+id).addEventListener("input",compress);$("#"+id).addEventListener("change",compress)});
+  $("#imgDownload").addEventListener("click",function(){if(outBlob){downloadBlob(outBlob,outName);toast("Downloading "+outName)}});
+  $("#imgReset").addEventListener("click",function(){$("#imgControls").style.display="none";drop.style.display="";input.value="";file=null});
+};
+
+/* ===== 2. QR Generator ===== */
+PANELS["qr-generator"]=
+'<section class="panel"><h2>Create your QR code</h2>'+
+'<label class="lbl" for="qrText">Link or text</label>'+
+'<input type="text" id="qrText" placeholder="https://your-website.com" value="https://en.wikipedia.org">'+
+'<div class="row"><div><label class="lbl" for="qrSize">Size</label><select id="qrSize"><option value="256">256 × 256 px</option><option value="512" selected>512 × 512 px</option><option value="1024">1024 × 1024 px (print)</option></select></div>'+
+'<div><label class="lbl">QR color</label><div style="display:flex;gap:10px;align-items:center"><input type="color" id="qrFg" value="#141b2e"><span class="mono" id="qrFgHex">#141B2E</span></div></div>'+
+'<div><label class="lbl">Background</label><div style="display:flex;gap:10px;align-items:center"><input type="color" id="qrBg" value="#ffffff"><span class="mono" id="qrBgHex">#FFFFFF</span></div></div></div>'+
+'<div class="result"><div id="qrOut" aria-label="Generated QR code"></div></div>'+
+'<div class="btn-row"><button class="btn btn-primary" id="qrDownload">⬇ Download PNG</button><button class="btn btn-ghost" id="qrCopy">Copy link</button></div>'+
+'<p style="color:var(--muted);font-size:.9rem;margin:14px 0 0">Tip: keep the QR color dark and the background light so every phone camera can scan it.</p></section>'+
+howto("How to make a QR code",["Paste your website link, WhatsApp number link, or any text.","Pick a size — 512 px is great for screens, 1024 px for printing.","Choose colors if you like, then tap Download PNG.","Print it, post it, or share it. Anyone can scan it with their phone camera."]);
+
+INIT["qr-generator"]=function(){
+  function draw(){
+    var text=$("#qrText").value.trim()||" ";
+    var size=Number($("#qrSize").value);
+    $("#qrFgHex").textContent=$("#qrFg").value.toUpperCase();
+    $("#qrBgHex").textContent=$("#qrBg").value.toUpperCase();
+    var out=$("#qrOut");out.innerHTML="";
+    if(typeof QRCode==="undefined"){out.innerHTML='<p class="err">QR library could not load. Check your connection and refresh.</p>';return}
+    try{new QRCode(out,{text:text,width:size,height:size,colorDark:$("#qrFg").value,colorLight:$("#qrBg").value,correctLevel:QRCode.CorrectLevel.M})}
+    catch(e){out.innerHTML='<p class="err">That text is too long for one QR code. Try a shorter link.</p>'}
+  }
+  ["qrText","qrSize","qrFg","qrBg"].forEach(function(id){$("#"+id).addEventListener("input",draw);$("#"+id).addEventListener("change",draw)});
+  draw();
+  $("#qrDownload").addEventListener("click",function(){
+    var canvas=$("#qrOut canvas"),img=$("#qrOut img");
+    if(canvas){canvas.toBlob(function(b){downloadBlob(b,"qr-code.png");toast("QR code downloaded ✓")})}
+    else if(img&&img.src){var a=document.createElement("a");a.href=img.src;a.download="qr-code.png";a.click()}
+    else toast("Generate a QR code first");
+  });
+  $("#qrCopy").addEventListener("click",function(){copyText($("#qrText").value,"Link copied ✓")});
+};
+
+/* ===== 3. Password Generator ===== */
+PANELS["password-generator"]=
+'<section class="panel"><h2>Your strong password</h2>'+
+'<div class="result mono" id="pwOut" style="font-size:1.25rem;text-align:center;padding:22px 14px;letter-spacing:.02em">—</div>'+
+'<div class="meter"><i id="pwMeter"></i></div>'+
+'<p style="margin:8px 0 0;font-weight:700" id="pwStrength"></p>'+
+'<label class="lbl" for="pwLen">Length: <span class="range-val" id="pwLenVal">16</span> characters</label>'+
+'<input type="range" id="pwLen" min="8" max="64" value="16">'+
+'<label class="lbl">Include</label><div class="checks">'+
+'<label class="check"><input type="checkbox" id="pwUpper" checked> ABC Uppercase</label>'+
+'<label class="check"><input type="checkbox" id="pwLower" checked> abc Lowercase</label>'+
+'<label class="check"><input type="checkbox" id="pwNums" checked> 123 Numbers</label>'+
+'<label class="check"><input type="checkbox" id="pwSyms" checked> #$&amp; Symbols</label>'+
+'<label class="check"><input type="checkbox" id="pwAmb"> Avoid confusing (0 O 1 l I)</label></div>'+
+'<div class="btn-row"><button class="btn btn-primary" id="pwGen">↻ Generate new password</button><button class="btn btn-teal" id="pwCopy">Copy password</button></div>'+
+'<p style="color:var(--muted);font-size:.9rem;margin:14px 0 0">Generated on your device with a secure random source. We never see or store it — save it in a password manager.</p></section>'+
+howto("How to create a strong password",["Use at least 16 characters — longer is much stronger than complex.","Keep all four character types switched on.","Generate a fresh, unique password for every account. Never reuse one.","Store it in a password manager so you never have to remember it."]);
+
+INIT["password-generator"]=function(){
+  function pool(){
+    var amb=$("#pwAmb").checked,p="";
+    if($("#pwUpper").checked)p+=amb?"ABCDEFGHJKLMNPQRSTUVWXYZ":"ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    if($("#pwLower").checked)p+=amb?"abcdefghjkmnpqrstuvwxyz":"abcdefghijklmnopqrstuvwxyz";
+    if($("#pwNums").checked)p+=amb?"23456789":"0123456789";
+    if($("#pwSyms").checked)p+="!@#$%^&*()-_=+[]{}<>?";
+    return p;
+  }
+  function gen(){
+    var p=pool(),len=Number($("#pwLen").value);
+    $("#pwLenVal").textContent=len;
+    if(!p){$("#pwOut").textContent="Select at least one type above";$("#pwMeter").style.width="0";$("#pwStrength").textContent="";return}
+    var out="",buf=new Uint32Array(len);
+    crypto.getRandomValues(buf);
+    for(var i=0;i<len;i++)out+=p[buf[i]%p.length];
+    $("#pwOut").textContent=out;
+    var bits=Math.round(len*Math.log2(p.length));
+    var pct=Math.min(100,bits/1.28),label,color;
+    if(bits<45){label="Weak";color="#ef4444"}else if(bits<70){label="Fair";color="#f59e0b"}
+    else if(bits<100){label="Strong";color="#22c55e"}else{label="Excellent — virtually uncrackable";color="#0d9488"}
+    $("#pwMeter").style.width=pct+"%";$("#pwMeter").style.background=color;
+    $("#pwStrength").innerHTML='Strength: <span style="color:'+color+'">'+label+"</span> <span style='color:var(--muted);font-weight:500'>("+bits+" bits of entropy)</span>";
+  }
+  ["pwLen","pwUpper","pwLower","pwNums","pwSyms","pwAmb"].forEach(function(id){$("#"+id).addEventListener("input",gen);$("#"+id).addEventListener("change",gen)});
+  $("#pwGen").addEventListener("click",gen);
+  $("#pwCopy").addEventListener("click",function(){copyText($("#pwOut").textContent,"Password copied ✓")});
+  gen();
+};
+
+/* ===== 4. Word Counter ===== */
+PANELS["word-counter"]=
+'<section class="panel"><h2>Type or paste your text</h2>'+
+'<textarea id="wcText" rows="9" placeholder="Start typing here… your word count updates live."></textarea>'+
+'<div class="stats">'+
+'<div class="stat"><b id="wcWords">0</b><span>Words</span></div>'+
+'<div class="stat"><b id="wcChars">0</b><span>Characters</span></div>'+
+'<div class="stat"><b id="wcNoSpace">0</b><span>No spaces</span></div>'+
+'<div class="stat"><b id="wcSent">0</b><span>Sentences</span></div>'+
+'<div class="stat"><b id="wcPara">0</b><span>Paragraphs</span></div>'+
+'<div class="stat"><b id="wcRead">0s</b><span>Reading time</span></div></div>'+
+'<div class="result" id="wcTop" style="display:none"></div>'+
+'<div class="btn-row"><button class="btn btn-ghost" id="wcCopy">Copy text</button><button class="btn btn-ghost" id="wcClear">Clear</button><button class="btn btn-primary" id="wcSample">Try sample text</button></div></section>'+
+howto("How the word counter works",["Type or paste any text — counts update as you type.","Reading time assumes about 200 words per minute, the average adult speed.","Your most-used words appear below, handy for essays and SEO writing."]);
+
+INIT["word-counter"]=function(){
+  var ta=$("#wcText");
+  function count(){
+    var t=ta.value;
+    var words=t.trim()?t.trim().split(/\s+/):[];
+    var sent=(t.match(/[.!?]+(?=\s|$)/g)||[]).length;
+    var para=t.trim()?t.trim().split(/\n\s*\n/).filter(function(x){return x.trim()}).length:0;
+    $("#wcWords").textContent=fmtNum(words.length);
+    $("#wcChars").textContent=fmtNum(t.length);
+    $("#wcNoSpace").textContent=fmtNum(t.replace(/\s/g,"").length);
+    $("#wcSent").textContent=fmtNum(sent);
+    $("#wcPara").textContent=fmtNum(para);
+    var sec=Math.round(words.length/200*60);
+    $("#wcRead").textContent=sec<60?sec+"s":Math.floor(sec/60)+"m "+(sec%60)+"s";
+    var freq={};
+    words.forEach(function(w){var k=w.toLowerCase().replace(/[^a-z0-9']/g,"");if(k.length>2)freq[k]=(freq[k]||0)+1});
+    var top=Object.keys(freq).sort(function(a,b){return freq[b]-freq[a]}).slice(0,6).filter(function(k){return freq[k]>1});
+    var box=$("#wcTop");
+    if(top.length){box.style.display="block";box.innerHTML="<b>Most used words:</b> "+top.map(function(k){return esc(k)+" ×"+freq[k]}).join(" · ")}
+    else box.style.display="none";
+  }
+  ta.addEventListener("input",count);count();
+  $("#wcClear").addEventListener("click",function(){ta.value="";count();ta.focus()});
+  $("#wcCopy").addEventListener("click",function(){copyText(ta.value)});
+  $("#wcSample").addEventListener("click",function(){ta.value="The quick brown fox jumps over the lazy dog. Good writing is clear, simple and honest. When you write for the whole world, short sentences travel further than long ones. Count your words, check your reading time, and make every sentence earn its place.";count()});
+};
+
+/* ===== 5. Case Converter ===== */
+PANELS["case-converter"]=
+'<section class="panel"><h2>Your text</h2>'+
+'<textarea id="ccText" rows="6" placeholder="Type or paste your text here…">the quick brown fox jumps over the lazy dog</textarea>'+
+'<label class="lbl">Convert to</label><div class="checks" id="ccBtns">'+
+["UPPERCASE","lowercase","Title Case","Sentence case","aLtErNaTiNg","Capitalize Each Word","Reverse Text","Remove Extra Spaces"].map(function(n,i){return '<button class="check" data-mode="'+i+'" style="border-style:solid">'+n+"</button>"}).join("")+
+'</div><div class="btn-row"><button class="btn btn-teal" id="ccCopy">Copy result</button><button class="btn btn-ghost" id="ccClear">Clear</button></div></section>'+
+howto("How to convert text case",["Paste your text into the box.","Tap the style you want — the text changes instantly.","Tap Copy result and paste it anywhere."]);
+
+INIT["case-converter"]=function(){
+  var ta=$("#ccText");
+  var modes=[
+    function(t){return t.toUpperCase()},
+    function(t){return t.toLowerCase()},
+    function(t){var small={a:1,an:1,the:1,and:1,but:1,or:1,for:1,nor:1,on:1,at:1,to:1,by:1,in:1,of:1,up:1,as:1};return t.toLowerCase().replace(/\b[a-z']+/g,function(w,i){if(i>0&&small[w])return w;return w.charAt(0).toUpperCase()+w.slice(1)})},
+    function(t){return t.toLowerCase().replace(/(^\s*[a-z])|([.!?]\s*[a-z])/g,function(m){return m.toUpperCase()})},
+    function(t){var n=0;return t.split("").map(function(c){if(/[a-z]/i.test(c)){return (n++%2)?c.toUpperCase():c.toLowerCase()}return c}).join("")},
+    function(t){return t.toLowerCase().replace(/\b[a-z]/g,function(c){return c.toUpperCase()})},
+    function(t){return t.split("").reverse().join("")},
+    function(t){return t.replace(/[ \t]+/g," ").replace(/\n{3,}/g,"\n\n").trim()}
+  ];
+  $$("#ccBtns button").forEach(function(b){b.addEventListener("click",function(){ta.value=modes[Number(b.getAttribute("data-mode"))](ta.value);toast("Converted ✓")})});
+  $("#ccCopy").addEventListener("click",function(){copyText(ta.value)});
+  $("#ccClear").addEventListener("click",function(){ta.value="";ta.focus()});
+};
+
+/* ===== 6. Fancy Text ===== */
+PANELS["fancy-text"]=
+'<section class="panel"><h2>Type your name or text</h2>'+
+'<input type="text" id="ftText" placeholder="e.g. Your Name" value="Your Name" maxlength="60">'+
+'<div class="fancy-list" id="ftList"></div></section>'+
+howto("How to use fancy text",["Type your name, bio line or message.","Tap Copy next to the style you love.","Paste it into Instagram, TikTok, WhatsApp, Discord or your game profile — these are real Unicode characters, so they work almost everywhere."]);
+
+INIT["fancy-text"]=function(){
+  function rangeMap(upper,lower,digit,ex){
+    ex=ex||{};
+    return function(t){return t.split("").map(function(c){
+      if(ex[c])return ex[c];
+      if(c>="A"&&c<="Z"&&upper)return String.fromCodePoint(upper+c.charCodeAt(0)-65);
+      if(c>="a"&&c<="z"&&lower)return String.fromCodePoint(lower+c.charCodeAt(0)-97);
+      if(c>="0"&&c<="9"&&digit)return String.fromCodePoint(digit+c.charCodeAt(0)-48);
+      return c;
+    }).join("")};
+  }
+  var smallCaps={a:"ᴀ",b:"ʙ",c:"ᴄ",d:"ᴅ",e:"ᴇ",f:"ꜰ",g:"ɢ",h:"ʜ",i:"ɪ",j:"ᴊ",k:"ᴋ",l:"ʟ",m:"ᴍ",n:"ɴ",o:"ᴏ",p:"ᴘ",q:"ǫ",r:"ʀ",s:"ꜱ",t:"ᴛ",u:"ᴜ",v:"ᴠ",w:"ᴡ",x:"x",y:"ʏ",z:"ᴢ"};
+  var flip={a:"ɐ",b:"q",c:"ɔ",d:"p",e:"ǝ",f:"ɟ",g:"ƃ",h:"ɥ",i:"ᴉ",j:"ɾ",k:"ʞ",l:"l",m:"ɯ",n:"u",o:"o",p:"d",q:"b",r:"ɹ",s:"s",t:"ʇ",u:"n",v:"ʌ",w:"ʍ",x:"x",y:"ʎ",z:"z","?":"¿","!":"¡",".":"˙",",":"'","'":",","(" :")",")":"("};
+  var styles=[
+    ["Bold",rangeMap(0x1D5D4,0x1D5EE,0x1D7EC)],
+    ["Italic",rangeMap(0x1D434,0x1D44E,0,{h:"ℎ"})],
+    ["Bold Italic",rangeMap(0x1D468,0x1D482,0)],
+    ["Script",rangeMap(0x1D49C,0x1D4B6,0,{B:"ℬ",E:"ℰ",F:"ℱ",H:"ℋ",I:"ℐ",L:"ℒ",M:"ℳ",R:"ℛ",e:"ℯ",g:"ℊ",o:"ℴ"})],
+    ["Monospace",rangeMap(0x1D670,0x1D68A,0x1D7F6)],
+    ["Double Struck",rangeMap(0x1D538,0x1D552,0x1D7D8,{C:"ℂ",H:"ℍ",N:"ℕ",P:"ℙ",Q:"ℚ",R:"ℝ",Z:"ℤ"})],
+    ["Circled",rangeMap(0x24B6,0x24D0,0x2460,{"0":"⓪"})],
+    ["Fullwidth",rangeMap(0xFF21,0xFF41,0xFF10)],
+    ["Small Caps",function(t){return t.toLowerCase().split("").map(function(c){return smallCaps[c]||c}).join("")}],
+    ["Upside Down",function(t){return t.toLowerCase().split("").reverse().map(function(c){return flip[c]||c}).join("")}],
+    ["Strikethrough",function(t){return t.split("").map(function(c){return c===" "?c:c+"\u0336"}).join("")}],
+    ["Underline",function(t){return t.split("").map(function(c){return c===" "?c:c+"\u0332"}).join("")}],
+    ["Spaced Out",function(t){return t.split("").join(" ")}],
+    ["Stars",function(t){return "★ "+t+" ★"}]
+  ];
+  function render(){
+    var t=$("#ftText").value||"Your Name";
+    $("#ftList").innerHTML=styles.map(function(s,i){
+      return '<div class="fancy-item"><div><small>'+s[0]+'</small><span>'+esc(s[1](t))+'</span></div><button class="copy-btn" data-i="'+i+'">Copy</button></div>';
+    }).join("");
+    $$("#ftList .copy-btn").forEach(function(b){b.addEventListener("click",function(){
+      copyText(styles[Number(b.getAttribute("data-i"))][1]($("#ftText").value||"Your Name"),"Fancy text copied ✓");
+    })});
+  }
+  $("#ftText").addEventListener("input",render);render();
+};
+</script>
+<script>
+"use strict";
+/* ===== 7. Age Calculator ===== */
+PANELS["age-calculator"]=
+'<section class="panel"><h2>Enter date of birth</h2>'+
+'<div class="row"><div><label class="lbl" for="ageDob">Date of birth</label><input type="date" id="ageDob"></div>'+
+'<div><label class="lbl" for="ageOn">Age on date</label><input type="date" id="ageOn"></div></div>'+
+'<div class="result" id="ageMain" style="text-align:center;font-size:1.3rem;font-weight:800"></div>'+
+'<div class="stats">'+
+'<div class="stat"><b id="ageYears">—</b><span>Total years</span></div>'+
+'<div class="stat"><b id="ageMonths">—</b><span>Total months</span></div>'+
+'<div class="stat"><b id="ageWeeks">—</b><span>Total weeks</span></div>'+
+'<div class="stat"><b id="ageDays">—</b><span>Total days</span></div>'+
+'<div class="stat"><b id="ageHours">—</b><span>Total hours</span></div>'+
+'<div class="stat"><b id="ageNext">—</b><span>Days to birthday</span></div></div>'+
+'<div class="result" id="ageExtra"></div></section>'+
+howto("How to calculate age",["Pick the date of birth.","Leave “Age on date” as today, or choose any past or future date.","Your exact age, total days lived and next birthday appear instantly."]);
+
+INIT["age-calculator"]=function(){
+  var today=new Date();
+  function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+  $("#ageOn").value=iso(today);
+  $("#ageDob").value="2000-01-15";
+  function calc(){
+    var dob=new Date($("#ageDob").value+"T00:00:00"),on=new Date($("#ageOn").value+"T00:00:00");
+    if(isNaN(dob)||isNaN(on)){$("#ageMain").textContent="Pick a valid date";return}
+    if(dob>on){$("#ageMain").innerHTML='<span class="err">Date of birth is after the chosen date.</span>';return}
+    var y=on.getFullYear()-dob.getFullYear(),m=on.getMonth()-dob.getMonth(),d=on.getDate()-dob.getDate();
+    if(d<0){m--;d+=new Date(on.getFullYear(),on.getMonth(),0).getDate()}
+    if(m<0){y--;m+=12}
+    var totalDays=Math.floor((on-dob)/86400000);
+    var next=new Date(on.getFullYear(),dob.getMonth(),dob.getDate());
+    if(next<=on)next=new Date(on.getFullYear()+1,dob.getMonth(),dob.getDate());
+    var toNext=Math.ceil((next-on)/86400000);
+    var days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+    $("#ageMain").textContent=y+" years, "+m+" months, "+d+" days old";
+    $("#ageYears").textContent=fmtNum(y);
+    $("#ageMonths").textContent=fmtNum(y*12+m);
+    $("#ageWeeks").textContent=fmtNum(Math.floor(totalDays/7));
+    $("#ageDays").textContent=fmtNum(totalDays);
+    $("#ageHours").textContent=fmtNum(totalDays*24);
+    $("#ageNext").textContent=fmtNum(toNext);
+    $("#ageExtra").innerHTML="Born on a <b>"+days[dob.getDay()]+"</b>. Next birthday: <b>"+next.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})+"</b> — turning <b>"+(next.getFullYear()-dob.getFullYear())+"</b>.";
+  }
+  $("#ageDob").addEventListener("change",calc);
+  $("#ageOn").addEventListener("change",calc);
+  calc();
+};
+
+/* ===== 8. Percentage Calculator ===== */
+PANELS["percentage-calculator"]=
+'<section class="panel"><h2>1 · What is X% of Y?</h2>'+
+'<div class="row"><div><label class="lbl" for="pcA1">Percent (%)</label><input type="number" id="pcA1" value="20" inputmode="decimal"></div>'+
+'<div><label class="lbl" for="pcA2">Of number</label><input type="number" id="pcA2" value="150" inputmode="decimal"></div></div>'+
+'<div class="result" id="pcAResult" style="font-size:1.2rem;font-weight:800;text-align:center"></div></section>'+
+'<section class="panel"><h2>2 · X is what percent of Y?</h2>'+
+'<div class="row"><div><label class="lbl" for="pcB1">Number (X)</label><input type="number" id="pcB1" value="30" inputmode="decimal"></div>'+
+'<div><label class="lbl" for="pcB2">Of number (Y)</label><input type="number" id="pcB2" value="150" inputmode="decimal"></div></div>'+
+'<div class="result" id="pcBResult" style="font-size:1.2rem;font-weight:800;text-align:center"></div></section>'+
+'<section class="panel"><h2>3 · Percentage increase / decrease</h2>'+
+'<div class="row"><div><label class="lbl" for="pcC1">From</label><input type="number" id="pcC1" value="80" inputmode="decimal"></div>'+
+'<div><label class="lbl" for="pcC2">To</label><input type="number" id="pcC2" value="100" inputmode="decimal"></div></div>'+
+'<div class="result" id="pcCResult" style="font-size:1.2rem;font-weight:800;text-align:center"></div>'+
+'<p style="color:var(--muted);font-size:.92rem;margin:14px 0 0">Quick tip for discounts: 20% off 150 → use calculator 1 (answer 30), then 150 − 30 = 120 to pay.</p></section>'+
+howto("Percentage formulas",["X% of Y = (X ÷ 100) × Y.","X as a percent of Y = (X ÷ Y) × 100.","Percentage change = ((new − old) ÷ old) × 100."]);
+
+INIT["percentage-calculator"]=function(){
+  function n(id){return parseFloat($("#"+id).value)}
+  function tidy(x){return Math.round(x*10000)/10000}
+  function calc(){
+    var a1=n("pcA1"),a2=n("pcA2"),b1=n("pcB1"),b2=n("pcB2"),c1=n("pcC1"),c2=n("pcC2");
+    $("#pcAResult").textContent=(isNaN(a1)||isNaN(a2))?"Enter both numbers":a1+"% of "+a2+" = "+fmtNum(tidy(a1/100*a2));
+    $("#pcBResult").textContent=(isNaN(b1)||isNaN(b2)||b2===0)?"Enter both numbers (Y cannot be 0)":b1+" is "+tidy(b1/b2*100)+"% of "+b2;
+    if(isNaN(c1)||isNaN(c2)||c1===0)$("#pcCResult").textContent="Enter both numbers (From cannot be 0)";
+    else{var ch=(c2-c1)/Math.abs(c1)*100;$("#pcCResult").innerHTML=c1+" → "+c2+" is a "+(ch>=0?'<span class="ok">+':"<span class='err'>")+tidy(ch)+"%</span> "+(ch>=0?"increase":"decrease")}
+  }
+  ["pcA1","pcA2","pcB1","pcB2","pcC1","pcC2"].forEach(function(id){$("#"+id).addEventListener("input",calc)});
+  calc();
+};
+
+/* ===== 9. BMI Calculator ===== */
+PANELS["bmi-calculator"]=
+'<section class="panel"><h2>Your height and weight</h2>'+
+'<div class="seg" id="bmiSeg"><button class="active" data-u="metric">Metric (cm / kg)</button><button data-u="imperial">Imperial (ft / lb)</button></div>'+
+'<div id="bmiMetric"><div class="row"><div><label class="lbl" for="bmiCm">Height (cm)</label><input type="number" id="bmiCm" value="170" inputmode="decimal"></div>'+
+'<div><label class="lbl" for="bmiKg">Weight (kg)</label><input type="number" id="bmiKg" value="68" inputmode="decimal"></div></div></div>'+
+'<div id="bmiImperial" style="display:none"><div class="row"><div><label class="lbl" for="bmiFt">Height (feet)</label><input type="number" id="bmiFt" value="5" inputmode="decimal"></div>'+
+'<div><label class="lbl" for="bmiIn">Height (inches)</label><input type="number" id="bmiIn" value="7" inputmode="decimal"></div>'+
+'<div><label class="lbl" for="bmiLb">Weight (lb)</label><input type="number" id="bmiLb" value="150" inputmode="decimal"></div></div></div>'+
+'<div class="result" id="bmiMain" style="text-align:center;font-size:1.35rem;font-weight:800"></div>'+
+'<div class="bmi-bar"><div class="bmi-pin" id="bmiPin"></div></div>'+
+'<div class="bmi-labels"><span>Underweight<br>&lt;18.5</span><span>Healthy<br>18.5–24.9</span><span>Overweight<br>25–29.9</span><span>Obese<br>30+</span></div>'+
+'<div class="result" id="bmiExtra"></div>'+
+'<p style="color:var(--muted);font-size:.88rem;margin:14px 0 0">BMI is a general guide for adults. It does not measure body fat directly — athletes and pregnant women should talk to a doctor.</p></section>'+
+howto("How BMI is calculated",["BMI = weight in kilograms ÷ (height in metres)².","18.5–24.9 is the healthy range for most adults.","Your healthy weight range for your height is shown under the result."]);
+
+INIT["bmi-calculator"]=function(){
+  var unit="metric";
+  $$("#bmiSeg button").forEach(function(b){b.addEventListener("click",function(){
+    $$("#bmiSeg button").forEach(function(x){x.classList.remove("active")});b.classList.add("active");
+    unit=b.getAttribute("data-u");
+    $("#bmiMetric").style.display=unit==="metric"?"":"none";
+    $("#bmiImperial").style.display=unit==="imperial"?"":"none";
+    calc();
+  })});
+  function calc(){
+    var m,kg;
+    if(unit==="metric"){m=parseFloat($("#bmiCm").value)/100;kg=parseFloat($("#bmiKg").value)}
+    else{m=((parseFloat($("#bmiFt").value)||0)*12+(parseFloat($("#bmiIn").value)||0))*0.0254;kg=parseFloat($("#bmiLb").value)*0.453592}
+    if(!m||!kg||m<=0||kg<=0){$("#bmiMain").textContent="Enter your height and weight";return}
+    var bmi=kg/(m*m),cat,color;
+    if(bmi<18.5){cat="Underweight";color="#0284c7"}else if(bmi<25){cat="Healthy weight";color="#16a34a"}
+    else if(bmi<30){cat="Overweight";color="#d97706"}else{cat="Obese";color="#e11d48"}
+    $("#bmiMain").innerHTML="Your BMI is "+bmi.toFixed(1)+' — <span style="color:'+color+'">'+cat+"</span>";
+    var pct=Math.max(1,Math.min(99,(bmi-14)/(40-14)*100));
+    $("#bmiPin").style.left=pct+"%";
+    var lo=18.5*m*m,hi=24.9*m*m;
+    $("#bmiExtra").innerHTML=unit==="metric"
+      ?"Healthy weight for your height: <b>"+lo.toFixed(1)+" – "+hi.toFixed(1)+" kg</b>."
+      :"Healthy weight for your height: <b>"+(lo/0.453592).toFixed(0)+" – "+(hi/0.453592).toFixed(0)+" lb</b>.";
+  }
+  ["bmiCm","bmiKg","bmiFt","bmiIn","bmiLb"].forEach(function(id){$("#"+id).addEventListener("input",calc)});
+  calc();
+};
+
+/* ===== 10. Unit Converter ===== */
+PANELS["unit-converter"]=
+'<section class="panel"><h2>Convert units</h2>'+
+'<label class="lbl" for="ucCat">Category</label><select id="ucCat">'+
+'<option value="length">Length / Distance</option><option value="weight">Weight / Mass</option><option value="temp">Temperature</option><option value="volume">Volume</option><option value="speed">Speed</option><option value="area">Area</option><option value="data">Digital Storage</option></select>'+
+'<div class="row"><div><label class="lbl" for="ucVal">Value</label><input type="number" id="ucVal" value="1" inputmode="decimal"></div>'+
+'<div><label class="lbl" for="ucFrom">From</label><select id="ucFrom"></select></div></div>'+
+'<div style="text-align:center;margin:14px 0 2px"><button class="btn btn-ghost" id="ucSwap" aria-label="Swap units">⇅ Swap</button></div>'+
+'<div class="row"><div><label class="lbl" for="ucOut">Result</label><input type="text" id="ucOut" readonly class="mono"></div>'+
+'<div><label class="lbl" for="ucTo">To</label><select id="ucTo"></select></div></div>'+
+'<div class="result" id="ucAll"></div>'+
+'<div class="btn-row"><button class="btn btn-teal" id="ucCopy">Copy result</button></div></section>'+
+howto("Popular conversions",["1 mile = 1.609 kilometres · 1 kg = 2.205 pounds · 1 inch = 2.54 cm.","°F = °C × 9/5 + 32. Water freezes at 0°C / 32°F and boils at 100°C / 212°F.","The box under the result shows your value in every unit of the category at once."]);
+
+INIT["unit-converter"]=function(){
+  var UNITS={
+    length:{base:"m",u:{mm:0.001,cm:0.01,m:1,km:1000,in:0.0254,ft:0.3048,yd:0.9144,mi:1609.344},names:{mm:"Millimetres (mm)",cm:"Centimetres (cm)",m:"Metres (m)",km:"Kilometres (km)",in:"Inches (in)",ft:"Feet (ft)",yd:"Yards (yd)",mi:"Miles (mi)"},def:["km","mi"]},
+    weight:{base:"kg",u:{mg:0.000001,g:0.001,kg:1,t:1000,oz:0.0283495,lb:0.453592,st:6.35029},names:{mg:"Milligrams (mg)",g:"Grams (g)",kg:"Kilograms (kg)",t:"Tonnes (t)",oz:"Ounces (oz)",lb:"Pounds (lb)",st:"Stone (st)"},def:["kg","lb"]},
+    volume:{base:"l",u:{ml:0.001,l:1,gal:3.78541,qt:0.946353,pt:0.473176,cup:0.236588,floz:0.0295735},names:{ml:"Millilitres (ml)",l:"Litres (L)",gal:"US Gallons",qt:"US Quarts",pt:"US Pints",cup:"US Cups",floz:"Fluid Ounces"},def:["l","gal"]},
+    speed:{base:"m/s",u:{"m/s":1,"km/h":0.277778,mph:0.44704,kn:0.514444},names:{"m/s":"Metres/second","km/h":"Kilometres/hour","mph":"Miles/hour (mph)","kn":"Knots"},def:["km/h","mph"]},
+    area:{base:"m²",u:{"cm²":0.0001,"m²":1,"km²":1e6,"ft²":0.092903,"acre":4046.86,"ha":10000},names:{"cm²":"Square cm","m²":"Square metres","km²":"Square km","ft²":"Square feet","acre":"Acres","ha":"Hectares"},def:["m²","ft²"]},
+    data:{base:"B",u:{B:1,KB:1000,MB:1e6,GB:1e9,TB:1e12,KiB:1024,MiB:1048576,GiB:1073741824},names:{B:"Bytes (B)",KB:"Kilobytes (KB)",MB:"Megabytes (MB)",GB:"Gigabytes (GB)",TB:"Terabytes (TB)",KiB:"Kibibytes (KiB)",MiB:"Mebibytes (MiB)",GiB:"Gibibytes (GiB)"},def:["GB","MB"]},
+    temp:{temp:true,u:{C:1,F:1,K:1},names:{C:"Celsius (°C)",F:"Fahrenheit (°F)",K:"Kelvin (K)"},def:["C","F"]}
+  };
+  function toC(v,u){return u==="C"?v:u==="F"?(v-32)*5/9:v-273.15}
+  function fromC(v,u){return u==="C"?v:u==="F"?v*9/5+32:v+273.15}
+  function tidy(x){if(!isFinite(x))return "—";if(x!==0&&(Math.abs(x)<0.0001||Math.abs(x)>=1e12))return x.toExponential(5);return String(Math.round(x*1e8)/1e8)}
+  function fill(){
+    var cat=UNITS[$("#ucCat").value];
+    var opts=Object.keys(cat.u).map(function(k){return '<option value="'+k+'">'+cat.names[k]+"</option>"}).join("");
+    $("#ucFrom").innerHTML=opts;$("#ucTo").innerHTML=opts;
+    $("#ucFrom").value=cat.def[0];$("#ucTo").value=cat.def[1];
+    calc();
+  }
+  function convert(v,from,to,cat){
+    if(cat.temp)return fromC(toC(v,from),to);
+    return v*cat.u[from]/cat.u[to];
+  }
+  function calc(){
+    var cat=UNITS[$("#ucCat").value],v=parseFloat($("#ucVal").value);
+    var from=$("#ucFrom").value,to=$("#ucTo").value;
+    if(isNaN(v)){$("#ucOut").value="";$("#ucAll").innerHTML="Enter a value to convert.";return}
+    $("#ucOut").value=tidy(convert(v,from,to,cat));
+    $("#ucAll").innerHTML="<b>"+tidy(v)+" "+from+"</b> equals:<br>"+Object.keys(cat.u).filter(function(k){return k!==from}).map(function(k){return tidy(convert(v,from,k,cat))+" "+k}).join(" &nbsp;·&nbsp; ");
+  }
+  $("#ucCat").addEventListener("change",fill);
+  ["ucVal","ucFrom","ucTo"].forEach(function(id){$("#"+id).addEventListener("input",calc);$("#"+id).addEventListener("change",calc)});
+  $("#ucSwap").addEventListener("click",function(){var f=$("#ucFrom").value;$("#ucFrom").value=$("#ucTo").value;$("#ucTo").value=f;calc()});
+  $("#ucCopy").addEventListener("click",function(){copyText($("#ucVal").value+" "+$("#ucFrom").value+" = "+$("#ucOut").value+" "+$("#ucTo").value,"Conversion copied ✓")});
+  fill();
+};
+
+/* ===== 11. Color Converter ===== */
+PANELS["color-converter"]=
+'<section class="panel"><h2>Pick a color</h2>'+
+'<div style="display:flex;gap:12px;align-items:end;flex-wrap:wrap"><div><label class="lbl">Color</label><input type="color" id="colPick" value="#4f46e5"></div>'+
+'<div style="flex:1;min-width:160px"><label class="lbl" for="colHex">HEX code</label><input type="text" id="colHex" value="#4F46E5" class="mono" maxlength="7"></div></div>'+
+'<div class="big-color" id="colBig"></div>'+
+'<div class="fancy-list" id="colCodes"></div>'+
+'<label class="lbl">Tints &amp; shades — tap to copy</label><div class="swatches" id="colSwatches"></div></section>'+
+howto("Color codes explained",["HEX (#4F46E5) is the code websites and design apps use most.","RGB is for screens, HSL is easiest for adjusting lightness, CMYK is for print.","Tap any tint or shade to copy its HEX code for your design."]);
+
+INIT["color-converter"]=function(){
+  function hexToRgb(h){h=h.replace("#","");if(h.length===3)h=h.split("").map(function(c){return c+c}).join("");var n=parseInt(h,16);return{r:(n>>16)&255,g:(n>>8)&255,b:n&255}}
+  function rgbToHex(r,g,b){return "#"+[r,g,b].map(function(v){return Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,"0")}).join("").toUpperCase()}
+  function rgbToHsl(r,g,b){r/=255;g/=255;b/=255;var mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,h=0,s=0;
+    if(mx!==mn){var d=mx-mn;s=l>0.5?d/(2-mx-mn):d/(mx+mn);
+      if(mx===r)h=(g-b)/d+(g<b?6:0);else if(mx===g)h=(b-r)/d+2;else h=(r-g)/d+4;h*=60}
+    return{h:Math.round(h),s:Math.round(s*100),l:Math.round(l*100)}}
+  function render(hex){
+    if(!/^#?[0-9a-fA-F]{6}$/.test(hex)&&!/^#?[0-9a-fA-F]{3}$/.test(hex))return;
+    if(hex[0]!=="#")hex="#"+hex;
+    var c=hexToRgb(hex),hsl=rgbToHsl(c.r,c.g,c.b);
+    var k=1-Math.max(c.r,c.g,c.b)/255;
+    var cmyk=k===1?[0,0,0,100]:[Math.round((1-c.r/255-k)/(1-k)*100),Math.round((1-c.g/255-k)/(1-k)*100),Math.round((1-c.b/255-k)/(1-k)*100),Math.round(k*100)];
+    var full=rgbToHex(c.r,c.g,c.b);
+    $("#colPick").value=full;$("#colHex").value=full;$("#colBig").style.background=full;
+    var codes=[["HEX",full],["RGB","rgb("+c.r+", "+c.g+", "+c.b+")"],["HSL","hsl("+hsl.h+", "+hsl.s+"%, "+hsl.l+"%)"],["CMYK","cmyk("+cmyk.join("%, ")+"%)"]];
+    $("#colCodes").innerHTML=codes.map(function(x,i){return '<div class="fancy-item"><div><small>'+x[0]+'</small><span class="mono">'+x[1]+'</span></div><button class="copy-btn" data-v="'+x[1]+'">Copy</button></div>'}).join("");
+    $$("#colCodes .copy-btn").forEach(function(b){b.addEventListener("click",function(){copyText(b.getAttribute("data-v"),"Color code copied ✓")})});
+    var sw=[];
+    for(var i=5;i>=1;i--){var f=i/6;sw.push(rgbToHex(c.r+(255-c.r)*f,c.g+(255-c.g)*f,c.b+(255-c.b)*f))}
+    sw.push(full);
+    for(var j=1;j<=5;j++){var f2=1-j/6;sw.push(rgbToHex(c.r*f2,c.g*f2,c.b*f2))}
+    $("#colSwatches").innerHTML=sw.map(function(s){return '<button class="swatch" data-v="'+s+'" aria-label="Copy '+s+'"><i style="background:'+s+'"></i><span>'+s+"</span></button>"}).join("");
+    $$("#colSwatches .swatch").forEach(function(b){b.addEventListener("click",function(){copyText(b.getAttribute("data-v"),b.getAttribute("data-v")+" copied ✓")})});
+  }
+  $("#colPick").addEventListener("input",function(){render($("#colPick").value)});
+  $("#colHex").addEventListener("input",function(){render($("#colHex").value.trim())});
+  render("#4F46E5");
+};
+
+/* ===== 12. JSON Formatter ===== */
+PANELS["json-formatter"]=
+'<section class="panel"><h2>Paste your JSON</h2>'+
+'<textarea id="jsIn" rows="9" class="mono" placeholder=\'{"name":"Toolvaxa","free":true}\' spellcheck="false"></textarea>'+
+'<div class="btn-row"><button class="btn btn-primary" id="jsFormat">Format / Beautify</button><button class="btn btn-ghost" id="jsMinify">Minify</button><button class="btn btn-ghost" id="jsSample">Load sample</button></div>'+
+'<div class="result" id="jsStatus" style="display:none"></div>'+
+'<label class="lbl" for="jsOut">Result</label>'+
+'<textarea id="jsOut" rows="10" class="mono" readonly placeholder="Formatted JSON will appear here…" spellcheck="false"></textarea>'+
+'<div class="btn-row"><button class="btn btn-teal" id="jsCopy">Copy result</button><button class="btn btn-ghost" id="jsDownload">⬇ Download .json</button></div></section>'+
+howto("How to format JSON",["Paste raw or messy JSON into the top box.","Tap Format to beautify it with indentation, or Minify to compress it to one line.","If there is a syntax error, the exact problem is shown so you can fix it fast."]);
+
+INIT["json-formatter"]=function(){
+  function run(minify){
+    var raw=$("#jsIn").value.trim(),status=$("#jsStatus");
+    status.style.display="block";
+    if(!raw){status.innerHTML="Paste some JSON first.";$("#jsOut").value="";return}
+    try{
+      var obj=JSON.parse(raw);
+      $("#jsOut").value=minify?JSON.stringify(obj):JSON.stringify(obj,null,2);
+      var keys=Array.isArray(obj)?obj.length+" items":Object.keys(obj).length+" top-level keys";
+      status.innerHTML='<span class="ok">✓ Valid JSON</span> · '+keys+" · "+fmtBytes(new Blob([$("#jsOut").value]).size);
+    }catch(e){
+      $("#jsOut").value="";
+      status.innerHTML='<span class="err">✗ Invalid JSON:</span> '+esc(e.message);
+    }
+  }
+  $("#jsFormat").addEventListener("click",function(){run(false)});
+  $("#jsMinify").addEventListener("click",function(){run(true)});
+  $("#jsSample").addEventListener("click",function(){
+    $("#jsIn").value='{"site":"Toolvaxa","free":true,"tools":["image-compressor","qr-generator","word-counter"],"visitors":{"worldwide":true,"signUpRequired":false}}';
+    run(false);
+  });
+  $("#jsCopy").addEventListener("click",function(){if($("#jsOut").value)copyText($("#jsOut").value,"JSON copied ✓");else toast("Format some JSON first")});
+  $("#jsDownload").addEventListener("click",function(){
+    if(!$("#jsOut").value){toast("Format some JSON first");return}
+    downloadBlob(new Blob([$("#jsOut").value],{type:"application/json"}),"data.json");
+  });
+};
+
+/* ---------------- Start ---------------- */
+route();
+</script>
+</body>
+</html>
