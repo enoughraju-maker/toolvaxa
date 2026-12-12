@@ -993,7 +993,10 @@ function applyTheme(t){
   $("#themeBtn").setAttribute("aria-label",t==="dark"?"Switch to light mode":"Switch to dark mode");
   $("#drawerThemeLabel").textContent=t==="dark"?"Switch to light":"Switch to dark";
 }
-function toggleTheme(){applyTheme(currentTheme()==="dark"?"light":"dark");toast(currentTheme()==="dark"?"Dark mode on 🌙":"Light mode on ☀️")}
+function toggleTheme(e){applyTheme(currentTheme()==="dark"?"light":"dark");toast(currentTheme()==="dark"?"Dark mode on 🌙":"Light mode on ☀️");
+  /* A tapped theme button keeps focus on phones; blur it so the header can
+     still slide away on scroll (keyboard users keep their focus). */
+  if(e&&e.detail>0&&document.activeElement&&document.activeElement.blur)document.activeElement.blur();}
 $("#themeBtn").addEventListener("click",toggleTheme);
 $("#drawerThemeBtn").addEventListener("click",toggleTheme);
 applyTheme(currentTheme());
@@ -1028,22 +1031,30 @@ $("#infoBackBtn").addEventListener("click",function(){history.pushState(null,"",
   if(el)el.addEventListener("click",function(e){e.preventDefault();history.pushState(null,""," ");showHome()});
 });
 
-/* ---------------- Header: hide on scroll down, show on scroll up ---------------- */
+/* ---------------- Header: hide on scroll down, show on scroll up ----------------
+   Works the same in light and dark theme. Only KEYBOARD focus inside the
+   header keeps it visible: a tapped/clicked button (e.g. the theme toggle
+   used to switch to light mode) stays focused in mobile browsers, and that
+   must not block the header from sliding away on scroll. */
 var siteHeader=document.querySelector("header");
 var lastScrollY=Math.max(0,window.scrollY||0),scrollAccum=0,headerTicking=false;
+var headerKeyboardFocus=false;
+document.addEventListener("keydown",function(e){if(e.key==="Tab")headerKeyboardFocus=true},{passive:true});
+document.addEventListener("pointerdown",function(){headerKeyboardFocus=false},{passive:true});
+document.addEventListener("touchstart",function(){headerKeyboardFocus=false},{passive:true});
 function showHeader(){siteHeader.classList.remove("header-hidden")}
 function updateHeaderOnScroll(){
   headerTicking=false;
   var y=Math.max(0,window.scrollY||document.documentElement.scrollTop||0);
   var delta=y-lastScrollY;
   /* Never hide while the menu is open or keyboard focus is inside the header */
-  if(document.body.classList.contains("menu-open")||siteHeader.contains(document.activeElement)){
+  if(document.body.classList.contains("menu-open")||(headerKeyboardFocus&&siteHeader.contains(document.activeElement))){
     showHeader();scrollAccum=0;lastScrollY=y;return;
   }
   if(y<=90){showHeader();scrollAccum=0}
   else if(delta>0){ /* scrolling down the page */
     scrollAccum=scrollAccum>0?scrollAccum+delta:delta;
-    if(scrollAccum>12&&y>140)siteHeader.classList.add("header-hidden");
+    if(scrollAccum>10&&y>110)siteHeader.classList.add("header-hidden");
   }else if(delta<0){ /* scrolling back up */
     scrollAccum=scrollAccum<0?scrollAccum+delta:delta;
     if(scrollAccum<-8)showHeader();
