@@ -131,8 +131,11 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
   .nav,.hero,.card,.pill,.adslot,.why div,details,.panel,.howto,.no-results,footer .wrap,.drawer,.seo-box,.info-body{background:var(--glass-strong)}
 }
 
-/* Floating glass navigation pill */
-header{position:sticky;top:12px;z-index:50;padding:0 14px}
+/* Floating glass navigation pill — slides away on scroll down, slides back on scroll up */
+header{position:sticky;top:12px;z-index:50;padding:0 14px;will-change:transform;
+  transition:transform .48s cubic-bezier(.32,.72,.24,1),opacity .36s ease,visibility 0s}
+header.header-hidden{transform:translateY(calc(-100% - 28px));opacity:0;visibility:hidden;pointer-events:none;
+  transition:transform .48s cubic-bezier(.32,.72,.24,1),opacity .36s ease,visibility 0s linear .48s}
 .nav{display:flex;align-items:center;gap:12px;min-height:60px;max-width:1084px;margin:0 auto;padding:7px 10px 7px 16px;border-radius:999px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:1.24rem;letter-spacing:-.03em;min-height:44px}
 .logo-mark{width:38px;height:38px;border-radius:12px;position:relative;overflow:hidden;flex:none;display:grid;place-items:center;
@@ -1024,6 +1027,35 @@ $("#infoBackBtn").addEventListener("click",function(){history.pushState(null,"",
   var el=document.getElementById(id);
   if(el)el.addEventListener("click",function(e){e.preventDefault();history.pushState(null,""," ");showHome()});
 });
+
+/* ---------------- Header: hide on scroll down, show on scroll up ---------------- */
+var siteHeader=document.querySelector("header");
+var lastScrollY=Math.max(0,window.scrollY||0),scrollAccum=0,headerTicking=false;
+function showHeader(){siteHeader.classList.remove("header-hidden")}
+function updateHeaderOnScroll(){
+  headerTicking=false;
+  var y=Math.max(0,window.scrollY||document.documentElement.scrollTop||0);
+  var delta=y-lastScrollY;
+  /* Never hide while the menu is open or keyboard focus is inside the header */
+  if(document.body.classList.contains("menu-open")||siteHeader.contains(document.activeElement)){
+    showHeader();scrollAccum=0;lastScrollY=y;return;
+  }
+  if(y<=90){showHeader();scrollAccum=0}
+  else if(delta>0){ /* scrolling down the page */
+    scrollAccum=scrollAccum>0?scrollAccum+delta:delta;
+    if(scrollAccum>12&&y>140)siteHeader.classList.add("header-hidden");
+  }else if(delta<0){ /* scrolling back up */
+    scrollAccum=scrollAccum<0?scrollAccum+delta:delta;
+    if(scrollAccum<-8)showHeader();
+  }
+  lastScrollY=y;
+}
+window.addEventListener("scroll",function(){
+  if(!headerTicking){headerTicking=true;requestAnimationFrame(updateHeaderOnScroll)}
+},{passive:true});
+siteHeader.addEventListener("focusin",showHeader);
+/* On desktop, moving the pointer to the very top edge brings the header back */
+document.addEventListener("mousemove",function(e){if(e.clientY<=14)showHeader()},{passive:true});
 
 /* ---------------- Search & categories ---------------- */
 var activeCat="all";
